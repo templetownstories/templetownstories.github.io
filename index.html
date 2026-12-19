@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Temple Town Stories · Nadi palm leaf readings online</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Online Nadi palm leaf readings with the libraries of South India, shared by a mypalmleaf partner born and raised in Thanjavur.">
+<meta property="og:title" content="Temple Town Stories">
+<meta property="og:description" content="Online Nadi palm leaf readings with the libraries of South India, shared by a mypalmleaf partner born and raised in Thanjavur.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://templetownstories.github.io/">
+<meta property="og:image" content="https://templetownstories.github.io/temple-thanjavur.jpg">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="The Big Temple in Thanjavur under a blue sky">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@400;500;600&family=Marcellus&display=swap">
+<style>
+  html, body { margin: 0; }
+  /* Layout: temple silk. The welcome and the booking are deep kumkum maroon with gold, edged by a
+     silk-saree temple border; the reading in between sits on lotus pink. On wide screens each section
+     puts its title on the left and its words on the right; the steps are a bundle of palm leaves. */
+  /* One light look on purpose: the page is the same in every browser and phone setting. */
+  :root {
+    --bg: #FBEEEE;          /* lotus pink */
+    --band: #F5E0E1;        /* deeper lotus, for the palm leaf band */
+    --panel: #FFFAFA;
+    --ink: #26231F;         /* temple granite */
+    --muted: #5C5546;
+    --rule: #EED6D7;
+    --accent: #9E2230;      /* kumkum red */
+    --maroon: #7A1426;      /* silk maroon */
+    --maroon-deep: #5A0E1C;
+    --on-maroon: #FFF6EC;
+    --on-maroon-soft: #F3D7D9;
+    --gold: #A2721C;        /* Tanjore gold leaf, on light grounds */
+    --gold-bright: #E8C26A; /* zari gold, on maroon */
+    --leaf: #EEDFBC;        /* dried palm leaf */
+    --leaf-2: #E6D3A6;
+    --leaf-edge: #CDB98A;
+    --leaf-line: rgba(120, 90, 30, .13);
+    --wood: #8A5A2B;
+    --wood-2: #A06A35;
+    --script: #6B4A1E;
+    --shadow: rgba(110, 40, 50, .18);
+    --display: "Marcellus", "Cormorant Garamond", Georgia, serif;
+    --body: "Hind Madurai", "Segoe UI", system-ui, -apple-system, sans-serif;
+    color-scheme: light;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+  .wrap {
+    max-width: 1080px;
+    margin-inline: auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  h1, h2 { font-family: var(--display); font-weight: 400; text-wrap: balance; margin: 0; }
+  h2 { font-size: clamp(1.75rem, 4.5vw, 2.4rem); line-height: 1.2; }
+  p { margin: 0; }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    justify-self: start;
+    min-height: 3.2rem; padding: .7rem 1.8rem;
+    background: var(--accent); color: #FFFFFF;
+    font-weight: 600; font-size: 1.07rem; text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px var(--shadow);
+  }
+  .btn:hover { filter: brightness(1.08); }
+  /* on maroon the button is zari gold */
+  .on-maroon .btn { background: var(--gold-bright); color: var(--maroon-deep); box-shadow: 0 8px 24px rgba(0, 0, 0, .28); }
+  .on-maroon a:focus-visible, .on-maroon button:focus-visible { outline-color: var(--on-maroon); }
+
+  /* Silk-saree temple border: a row of small gold gopurams on a zari line */
+  .silk { height: 20px; background-color: var(--maroon); background-repeat: repeat-x; background-size: 28px 16px; }
+  .silk-up {
+    background-position: left bottom;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cpath d='M1 16 L14 3 L27 16Z' fill='%23E8C26A'/%3E%3Ccircle cx='14' cy='12' r='1.8' fill='%237A1426'/%3E%3C/svg%3E");
+    border-bottom: 4px solid var(--gold-bright);
+  }
+  .silk-down {
+    background-position: left top;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cpath d='M1 0 L14 13 L27 0Z' fill='%23E8C26A'/%3E%3Ccircle cx='14' cy='4' r='1.8' fill='%237A1426'/%3E%3C/svg%3E");
+    border-top: 4px solid var(--gold-bright);
+  }
+
+  /* Top bar, part of the maroon welcome */
+  .top { background: var(--maroon); border-bottom: 1px solid rgba(232, 194, 106, .22); }
+  .top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding-block: 1rem; }
+  .wordmark { display: inline-flex; align-items: center; gap: .55rem; font-family: var(--display); font-size: 1.2rem; color: var(--on-maroon); text-decoration: none; }
+  .mark { width: 30px; height: 23px; flex: none; fill: var(--gold-bright); }
+  .top-link { font-weight: 500; font-size: .95rem; text-decoration: none; color: var(--gold-bright); }
+  .top-link:hover { text-decoration: underline; }
+
+  /* Welcome: words on the left, the Big Temple in a gold arch on the right */
+  .hero {
+    color: var(--on-maroon);
+    background:
+      radial-gradient(90% 80% at 82% 30%, rgba(158, 34, 48, .9) 0%, rgba(158, 34, 48, 0) 70%),
+      linear-gradient(180deg, var(--maroon) 0%, var(--maroon-deep) 100%);
+    padding-block: clamp(2.5rem, 7vw, 5rem) clamp(3rem, 8vw, 5rem);
+    overflow: hidden;
+  }
+  .hero-grid { display: grid; gap: 3rem; align-items: center; }
+  .stack { display: grid; gap: 1.15rem; }
+  .greet { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; color: var(--on-maroon-soft); font-size: .95rem; }
+  .greet .hello { font-family: var(--display); font-size: 1.75rem; color: var(--gold-bright); }
+  .hero h1 { font-size: clamp(2.4rem, 6.2vw, 4.1rem); line-height: 1.08; max-width: 14ch; }
+  .lede { font-size: 1.15rem; max-width: 34rem; color: var(--on-maroon-soft); }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.5rem; margin-top: .5rem; }
+  .ghost { color: var(--gold-bright); font-weight: 500; text-decoration: none; border-bottom: 1px solid rgba(232, 194, 106, .45); padding-bottom: 2px; }
+  .ghost:hover { border-bottom-color: var(--gold-bright); }
+  .offer { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem; justify-self: start; color: var(--on-maroon); font-size: 1rem; padding: .45rem .95rem; border: 1px dashed rgba(232, 194, 106, .7); border-radius: 999px; }
+  .offer b { color: var(--gold-bright); font-weight: 600; }
+  .offer-code { font-family: var(--display); letter-spacing: .14em; color: var(--gold-bright); }
+  .proof { color: var(--on-maroon-soft); font-size: .98rem; padding-top: .9rem; border-top: 1px solid rgba(232, 194, 106, .25); max-width: 34rem; }
+  .proof b { font-family: var(--display); font-weight: 400; font-size: 1.45rem; color: var(--gold-bright); }
+
+  /* gold-on-maroon medallions for the small pictures */
+  .ico { width: 48px; height: 48px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--maroon); color: var(--gold-bright); box-shadow: 0 0 0 3px var(--panel), 0 0 0 4px var(--leaf-edge); }
+  .ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* sections whose content runs the full width under the title */
+  @media (min-width: 880px) { .sec-grid.full { grid-template-columns: minmax(0, 1fr); } .sec-grid.full .sec-head { position: static; } }
+  .cards { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.1rem; }
+  .cards li {
+    display: grid; gap: .6rem; align-content: start;
+    background: var(--panel); border: 1px solid var(--rule); border-radius: 18px;
+    padding: 1.4rem 1.4rem 1.5rem;
+    box-shadow: 0 8px 22px rgba(110, 40, 50, .07);
+  }
+  .cards h3 { margin: .3rem 0 0; font-family: var(--display); font-weight: 400; font-size: 1.3rem; line-height: 1.25; color: var(--ink); }
+  .cards p { color: var(--muted); }
+  .intro { font-size: 1.12rem; max-width: 42rem; }
+
+  /* What you receive: the live reading leads, four things follow */
+  .receive { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  @media (min-width: 880px) {
+    .receive { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .receive .lead-card { grid-column: span 2; }
+  }
+  .receive .lead-card { background: var(--maroon); border-color: var(--maroon); }
+  .receive .lead-card h3 { color: var(--on-maroon); font-size: 1.55rem; }
+  .receive .lead-card p { color: var(--on-maroon-soft); }
+  .receive .lead-card .ico { background: var(--gold-bright); color: var(--maroon-deep); box-shadow: none; }
+  .when { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: var(--gold); }
+  .lead-card .when { color: var(--gold-bright); }
+
+  .arch-fig { position: relative; margin: 0; justify-self: center; width: min(100%, 330px); display: grid; gap: 1rem; }
+  /* kolam dots, like the rice-flour dots drawn at a Tamil doorstep */
+  .arch-fig::before {
+    content: ""; position: absolute; z-index: 0;
+    right: -34px; top: -18px; width: 60%; height: 48%;
+    background-image: radial-gradient(circle, var(--gold-bright) 1.7px, transparent 2.2px);
+    background-size: 17px 17px;
+    opacity: .4;
+  }
+  .arch {
+    position: relative; z-index: 1;
+    aspect-ratio: 4 / 5; max-width: 100%;
+    border-radius: 50% 50% 16px 16px / 40% 40% 16px 16px;
+    overflow: hidden;
+    background: var(--leaf);
+    box-shadow:
+      0 0 0 5px var(--gold-bright),
+      0 0 0 10px var(--maroon-deep),
+      0 0 0 11px rgba(232, 194, 106, .55),
+      0 26px 50px rgba(0, 0, 0, .35);
+  }
+  .arch img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 52% 50%; }
+  .arch-fig figcaption { position: relative; z-index: 1; font-size: .86rem; color: var(--on-maroon-soft); text-align: center; }
+  @media (min-width: 880px) {
+    .hero-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 4rem; }
+    .arch-fig { width: min(100%, 390px); }
+  }
+
+  /* Three plain facts under the welcome */
+  .facts { background: var(--panel); border-bottom: 1px solid var(--rule); }
+  .facts ul { list-style: none; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem 2.8rem; padding-block: 1.2rem; }
+  .facts li { display: flex; align-items: center; gap: .65rem; font-weight: 500; }
+  .facts svg { width: 24px; height: 24px; flex: none; fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 600px) { .facts ul { flex-direction: column; align-items: flex-start; } }
+
+  /* Sections */
+  section { padding-block: clamp(3.2rem, 8vw, 5.8rem); }
+  .sec-grid { display: grid; gap: 1.5rem 4rem; }
+  .sec-head { display: grid; gap: .4rem; align-content: start; }
+  .tag { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--gold); }
+  .ornament { display: flex; align-items: center; gap: .6rem; color: var(--gold); width: 9rem; margin-top: .6rem; }
+  .ornament::before, .ornament::after { content: ""; flex: 1; height: 1px; background: currentColor; }
+  .ornament span { width: 7px; height: 7px; background: currentColor; transform: rotate(45deg); }
+  .sec-body { display: grid; gap: 1.15rem; min-width: 0; max-width: 42rem; }
+  @media (min-width: 880px) {
+    .sec-grid { grid-template-columns: 17rem minmax(0, 1fr); }
+    .sec-head { position: sticky; top: 2rem; align-self: start; }
+  }
+
+  /* About, on paper white */
+  .about { background: var(--panel); }
+  #questions { background: var(--band); }
+  .pull {
+    margin: .6rem 0; padding: 1.4rem 1.5rem 1.5rem;
+    background: var(--bg); border: 1px solid var(--rule); border-radius: 18px;
+    font-family: var(--display); font-size: clamp(1.35rem, 3.3vw, 1.75rem); line-height: 1.38;
+    color: var(--accent); text-wrap: balance;
+    box-shadow: 0 10px 28px rgba(110, 40, 50, .08);
+  }
+  .pull::before { content: "\201C"; display: block; height: .55em; font-size: 2.6em; line-height: 1; color: var(--gold); }
+
+  /* How a reading works: a bundle of leaves on a deeper band */
+  .band { background: var(--band); }
+  .bundle-art { width: min(100%, 260px); height: auto; margin-top: 1.4rem; }
+  .ba-wood { fill: var(--wood); }
+  .ba-wood-2 { fill: var(--wood-2); }
+  .ba-leaf { fill: var(--leaf); stroke: var(--leaf-edge); }
+  .ba-leaf-2 { fill: var(--leaf-2); stroke: var(--leaf-edge); }
+  .ba-hole { fill: var(--band); stroke: var(--leaf-edge); }
+  .ba-knot { fill: var(--script); }
+  .ba-string { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+  .ba-script { fill: none; stroke: var(--script); stroke-width: 1.2; stroke-linecap: round; stroke-dasharray: 20 5 13 5 26 5; }
+  .bundle { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+  .leaf {
+    position: relative;
+    display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 1rem; align-items: start;
+    padding: 1.05rem 2.9rem 1.1rem 2.5rem;
+    background-color: var(--leaf);
+    background-image: repeating-linear-gradient(180deg, transparent 0 13px, var(--leaf-line) 13px 14px);
+    border: 1px solid var(--leaf-edge);
+    border-radius: 28px;
+    box-shadow: 0 2px 0 var(--leaf-edge), 0 8px 18px rgba(120, 90, 30, .08);
+  }
+  .leaf:nth-child(odd) { transform: rotate(-.35deg); }
+  .leaf:nth-child(even) { transform: rotate(.3deg); }
+  .leaf::before, .leaf::after {
+    content: ""; position: absolute; top: 50%;
+    width: 10px; height: 10px; margin-top: -5px; border-radius: 50%;
+    background: var(--band); box-shadow: inset 0 0 0 1px var(--leaf-edge);
+  }
+  .leaf::before { left: 13px; }
+  .leaf::after { right: 13px; }
+  .n { display: flex; flex-direction: column; align-items: center; line-height: 1; color: var(--accent); }
+  .n b { font-family: var(--display); font-weight: 400; font-size: 1.9rem; }
+  .leaf h3 { margin: 0 0 .15rem; font-size: 1.08rem; font-weight: 600; }
+  .leaf p { color: var(--ink); }
+
+  /* Questions: four small cards */
+  .faq { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+  .faq div {
+    display: grid; gap: .4rem; align-content: start;
+    background: var(--panel); border: 1px solid var(--rule); border-radius: 16px;
+    padding: 1.2rem 1.3rem 1.3rem;
+    box-shadow: 0 6px 18px rgba(110, 40, 50, .06);
+  }
+  .faq dt { font-family: var(--display); font-size: 1.22rem; line-height: 1.3; color: var(--accent); }
+  .faq dd { margin: 0; color: var(--muted); }
+
+  /* Book: maroon again, under a silk border */
+  .book { background: var(--maroon); color: var(--on-maroon); }
+  .book-grid { display: grid; gap: 2.4rem 4rem; align-items: center; }
+  .book-text { display: grid; gap: 1.1rem; }
+  .book-text p { color: var(--on-maroon-soft); max-width: 32rem; }
+  .book .btn { min-height: 3.4rem; font-size: 1.12rem; }
+  .book .note { font-size: .9rem; }
+  /* the code card is cut like a ticket, with the same string holes as the leaves */
+  .ticket {
+    position: relative;
+    background: var(--panel); color: var(--ink);
+    border-radius: 18px;
+    padding: clamp(1.3rem, 4vw, 1.9rem) clamp(1.5rem, 4vw, 2.2rem);
+    display: grid; gap: .9rem;
+    box-shadow: 0 0 0 1px rgba(232, 194, 106, .6), 0 18px 40px rgba(0, 0, 0, .25);
+  }
+  .ticket::before, .ticket::after {
+    content: ""; position: absolute; top: 50%;
+    width: 22px; height: 22px; margin-top: -11px; border-radius: 50%;
+    background: var(--maroon);
+  }
+  .ticket::before { left: -11px; }
+  .ticket::after { right: -11px; }
+  .ticket-label { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  .code-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .9rem; }
+  .code {
+    font-family: var(--display); font-size: 1.5rem; letter-spacing: .2em;
+    padding: .2rem .8rem; border: 1px dashed var(--gold); border-radius: 8px; color: var(--ink);
+  }
+  .copy {
+    font: inherit; font-size: .95rem; font-weight: 500;
+    padding: .45rem 1rem; border-radius: 999px; cursor: pointer;
+    background: transparent; color: var(--accent); border: 1px solid var(--accent);
+  }
+  .copy:hover { background: var(--bg); }
+  .status { font-size: .9rem; color: var(--muted); }
+  .ticket p { color: var(--muted); font-size: .95rem; }
+  .ticket .ticket-label { font-size: .8rem; }
+  @media (min-width: 880px) {
+    .book-grid { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
+  }
+
+  /* Footer */
+  footer .wrap { padding-block: 2rem 2.5rem; display: grid; gap: .4rem; font-size: .92rem; color: var(--muted); }
+  footer .partner { color: var(--ink); }
+
+  @media (max-width: 480px) {
+    .wordmark { font-size: 1.08rem; gap: .45rem; }
+    .mark { width: 26px; height: 20px; }
+    .top-link { font-size: .9rem; }
+    .leaf { grid-template-columns: 2.3rem minmax(0, 1fr); gap: .75rem; padding: 1rem 2.2rem 1.05rem 2rem; }
+    .leaf::before { left: 9px; }
+    .leaf::after { right: 9px; }
+    .n b { font-size: 1.6rem; }
+  }
+  /* Floating booking button: one booking button is always in view while reading */
+  .float-book {
+    position: fixed; z-index: 20;
+    right: max(16px, env(safe-area-inset-right, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 0 0 2px var(--gold-bright), 0 8px 22px rgba(38, 35, 31, .3);
+    transition: opacity .2s ease, transform .2s ease, visibility .2s;
+  }
+  .float-book.is-hidden { opacity: 0; transform: translateY(12px); visibility: hidden; pointer-events: none; }
+  @media (max-width: 600px) {
+    .float-book { left: max(16px, env(safe-area-inset-left, 0px)); justify-self: stretch; }
+    body { padding-bottom: 5.5rem; }
+  }
+
+  /* One gentle rise as the welcome opens */
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero .stack > * { animation: rise .7s ease-out both; }
+    .hero .stack > :nth-child(2) { animation-delay: .08s; }
+    .hero .stack > :nth-child(3) { animation-delay: .16s; }
+    .hero .stack > :nth-child(4) { animation-delay: .24s; }
+    .arch-fig { animation: rise .9s ease-out .2s both; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn:hover { filter: none; }
+    .float-book { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top on-maroon">
+  <div class="wrap top-row">
+    <a class="wordmark" href="#welcome">
+      <svg class="mark" viewBox="0 0 32 24" aria-hidden="true"><path d="M16 1.5c3.3 3.8 3.3 11.2 0 16.5-3.3-5.3-3.3-12.7 0-16.5z"/><path d="M14.9 18.4C10.2 16.6 7.6 11.6 8 6.8c3.6 1.7 6.4 6.2 6.9 11.6z"/><path d="M17.1 18.4c4.7-1.8 7.3-6.8 6.9-11.6-3.6 1.7-6.4 6.2-6.9 11.6z"/><path d="M14.4 19.4C9 19.6 4.4 17.2 2.2 13c4.1-.7 9 1.3 12.2 6.4zM17.6 19.4c5.4.2 10-2.2 12.2-6.4-4.1-.7-9 1.3-12.2 6.4z"/><rect x="7" y="21" width="18" height="1.3" rx=".65"/></svg>
+      Temple Town Stories
+    </a>
+    <a class="top-link" href="#book">Book a reading</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero on-maroon" id="welcome">
+    <div class="wrap hero-grid">
+      <div class="stack">
+        <p class="greet"><span class="hello">Vanakkam</span> a Tamil welcome</p>
+        <h1>Is there a palm leaf waiting for you?</h1>
+        <p class="lede">I'm from Thanjavur in Tamil Nadu. I help people around the world find their way to an online palm leaf reading with the Nadi libraries of South India, live over Zoom, from home.</p>
+        <div class="hero-actions">
+          <a class="btn" href="https://mypalmleaf.com/prices/find-your-palm-leaf-and-read-the-general-chapter/?mpl=templetown" rel="noopener" data-goatcounter-click="book-top" data-goatcounter-title="Book your reading (top of page)">Book your reading</a>
+          <a class="ghost" href="#how">See how it works</a>
+        </div>
+        <p class="offer"><b>10% off</b> your reading with my code <span class="offer-code">TEMPLETOWN</span> at checkout</p>
+        <p class="proof">mypalmleaf has done <b>6,000+</b> readings for people in <b>70+</b> countries.</p>
+      </div>
+      <figure class="arch-fig">
+        <div class="arch">
+          <img src="temple-thanjavur.jpg" width="960" height="640" alt="The tall stone tower of the Brihadeeswarar Temple in Thanjavur under a blue sky with white clouds, with the pillared Nandi pavilion in front and visitors walking across the courtyard.">
+        </div>
+        <figcaption>My photo of the Big Temple in Thanjavur, with the Nandi pavilion in front.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <div class="silk silk-up" aria-hidden="true"></div>
+
+  <div class="facts">
+    <ul class="wrap">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/></svg>Live on Zoom, from home</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5h10v7.5H8l-3.5 3v-3H3z"/><path d="M13 9h8v7.5h-1.5v3l-3.5-3H11v-2"/></svg>Read in Tamil, translated live into English</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/></svg>A recording to keep</li>
+    </ul>
+  </div>
+
+  <section id="tradition">
+    <div class="wrap sec-grid full">
+      <div class="sec-head">
+        <p class="tag">The Nadi tradition</p>
+        <h2>Leaves written by the sages</h2>
+        <div class="ornament" aria-hidden="true"><span></span></div>
+      </div>
+      <div class="sec-body" style="max-width: none">
+        <p class="intro">Nadi palm leaf reading is one of the oldest traditions of Tamil Nadu. The leaves are not about palms or hands at all. They are old manuscripts, and some of them, the tradition says, were written for one person each.</p>
+        <ul class="cards">
+          <li>
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="4"/><path d="M7.5 12h3M12.5 12h4"/><circle cx="5.5" cy="12" r=".6"/><circle cx="18.5" cy="12" r=".6"/></svg></span>
+            <h3>Written long ago</h3>
+            <p>According to the tradition, the leaves were written thousands of years ago by the Rishis, sages such as Agastya, who could see the life paths of people across all ages.</p>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21h16"/><path d="M7 21v-8h10v8"/><path d="M5.5 13h13"/><path d="M8 13l1-3.5h6l1 3.5"/><path d="M9.8 9.5l.8-3h2.8l.8 3"/><path d="M11 6.5l.5-2.5h1l.5 2.5"/></svg></span>
+            <h3>Kept in Tamil Nadu</h3>
+            <p>The leaves are kept in palm leaf libraries in Tamil Nadu, cared for by families of readers who have passed the skill down through many generations.</p>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1 9 1 3-2 6-2.2 9-1V19c-3-1.2-6-1-9 1-3-2-6-2.2-9-1z"/><path d="M12 6.5V20"/></svg></span>
+            <h3>Read in ancient Tamil</h3>
+            <p>They are written in old, poetic Tamil. The reader and the translator decode it together with you. Even names are found slowly, from their sounds.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap sec-grid">
+      <div class="sec-head">
+        <p class="tag">Thanjavur · Tamil Nadu</p>
+        <h2>About me</h2>
+        <div class="ornament" aria-hidden="true"><span></span></div>
+      </div>
+      <div class="sec-body">
+        <p>I was born and brought up in Thanjavur, in the heart of Tamil Nadu. A thousand years ago it was the capital of the great Chola kings. Their Brihadeeswarar Temple, the "Big Temple" built by Raja Raja Chola I, still rises over the town today. Thanjavur is also home to the Saraswathi Mahal Library, which keeps thousands of old palm leaf manuscripts. Growing up among these temples and old writings, I always felt close to the wisdom kept on palm leaves.</p>
+        <p>In 2015 I travelled to Vaitheeswaran Koil, a temple town in the same Kaveri delta known for its Nadi palm leaf libraries, and had my own reading there, in person.</p>
+        <blockquote class="pull">Sitting with the reader while he searched for my leaf is something I have never forgotten.</blockquote>
+        <p>Today I also work with mypalmleaf as a translator, so I know the readings from the inside. mypalmleaf brings these readings online with live English translation, and I'm one of its partners. I'm sharing a tradition from my homeland so that people far from India can experience it too.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap sec-grid">
+      <div class="sec-head">
+        <p class="tag">Six steps, from home</p>
+        <h2>How a reading works</h2>
+        <div class="ornament" aria-hidden="true"><span></span></div>
+        <svg class="bundle-art" viewBox="0 22 240 122" role="img" aria-label="Drawing of a bundle of palm leaf manuscripts between two wooden boards, tied with a red string, with one open leaf in front">
+          <rect class="ba-wood" x="12" y="92" width="216" height="15" rx="7.5"/>
+          <rect class="ba-leaf-2" x="16" y="82" width="208" height="10" rx="5"/>
+          <rect class="ba-leaf" x="13" y="73" width="213" height="10" rx="5"/>
+          <rect class="ba-leaf-2" x="17" y="64" width="206" height="10" rx="5"/>
+          <rect class="ba-wood-2" x="10" y="50" width="220" height="15" rx="7.5"/>
+          <path class="ba-string" d="M70 57V100M170 57V100"/>
+          <path class="ba-string" d="M170 52C175 31 204 25 214 39C222 51 207 61 196 50"/>
+          <path class="ba-string" d="M70 52C66 36 50 30 40 38"/>
+          <circle class="ba-knot" cx="70" cy="57" r="3.2"/>
+          <circle class="ba-knot" cx="170" cy="57" r="3.2"/>
+          <circle class="ba-knot" cx="39" cy="39" r="2.6"/>
+          <rect class="ba-leaf" x="22" y="114" width="196" height="26" rx="13"/>
+          <circle class="ba-hole" cx="60" cy="127" r="3"/>
+          <circle class="ba-hole" cx="180" cy="127" r="3"/>
+          <path class="ba-script" d="M73 123q3-3 6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0"/>
+          <path class="ba-script" d="M73 132q3-3 6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0" style="stroke-dasharray: 14 5 24 5 18 5"/>
+        </svg>
+      </div>
+      <div class="sec-body">
+        <ol class="bundle">
+          <li class="leaf">
+            <div class="n" aria-hidden="true"><b>1</b></div>
+            <div><h3>Book online</h3><p>You book on mypalmleaf.com. Enter my code TEMPLETOWN at checkout for 10% off, or 20% off if you are Indian, wherever you live.</p></div>
+          </li>
+          <li class="leaf">
+            <div class="n" aria-hidden="true"><b>2</b></div>
+            <div><h3>Send your thumbprint</h3><p>An email shows you how to take it. It helps the library find your leaf.</p></div>
+          </li>
+          <li class="leaf">
+            <div class="n" aria-hidden="true"><b>3</b></div>
+            <div><h3>Choose your date</h3><p>Usually 1 to 3 weeks after your thumbprint arrives, you pick a time that suits you.</p></div>
+          </li>
+          <li class="leaf">
+            <div class="n" aria-hidden="true"><b>4</b></div>
+            <div><h3>The search for your leaf</h3><p>Live on Zoom, the reader asks you simple yes/no questions to find the leaf that matches you.</p></div>
+          </li>
+          <li class="leaf">
+            <div class="n" aria-hidden="true"><b>5</b></div>
+            <div><h3>Your reading</h3><p>The reader reads your leaf aloud in ancient Tamil, and a translator puts it into English for you, live.</p></div>
+          </li>
+          <li class="leaf">
+            <div class="n" aria-hidden="true"><b>6</b></div>
+            <div><h3>Yours to watch again</h3><p>Within about a week, the full video recording of your reading appears in your personal client area. Watch it as often as you like, and download it from a computer to keep.</p></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="receive">
+    <div class="wrap sec-grid full">
+      <div class="sec-head">
+        <p class="tag">After your booking</p>
+        <h2>What you receive</h2>
+        <div class="ornament" aria-hidden="true"><span></span></div>
+      </div>
+      <div class="sec-body" style="max-width: none">
+        <ul class="cards receive">
+          <li class="lead-card">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/></svg></span>
+            <p class="when">On the day</p>
+            <h3>Your live reading</h3>
+            <p>On Zoom, from home. First the reader searches for your leaf with you. Then he reads your general chapter and Chapter 14, about karma and remedies, and a translator puts it into English for you as it is read.</p>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/></svg></span>
+            <p class="when">Within about a week</p>
+            <h3>The video recording</h3>
+            <p>Your whole reading, to watch again as often as you like.</p>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></span>
+            <p class="when">Usually within a few working days</p>
+            <h3>A written summary</h3>
+            <p>The main points of your reading, to read again in your own time.</p>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 14.5c0 2.8 3.6 4.8 8 4.8s8-2 8-4.8z"/><path d="M12 12.5c-1.7-1.7-1.7-4.2 0-7.5 1.7 3.3 1.7 5.8 0 7.5z"/></svg></span>
+            <p class="when">Within about a week</p>
+            <h3>Your remedies</h3>
+            <p>A document with the remedies from your leaf, such as prayers and ceremonies.</p>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19C5 10 12 5 20.5 4.5 20 13 15 19 6 19.5"/><path d="M4 21c3.5-5.5 7.5-8.5 12-10.5"/></svg></span>
+            <p class="when">Within about two weeks</p>
+            <h3>A photo of your leaf</h3>
+            <p>A picture of your own palm leaf, the one that was read for you.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions">
+    <div class="wrap sec-grid">
+      <div class="sec-head">
+        <p class="tag">Before you book</p>
+        <h2>Questions</h2>
+        <div class="ornament" aria-hidden="true"><span></span></div>
+      </div>
+      <div class="sec-body">
+        <dl class="faq">
+          <div>
+            <dt>Does everyone have a leaf?</dt>
+            <dd>Not everyone. According to the tradition, people who feel a strong call to search often have one waiting.</dd>
+          </div>
+          <div>
+            <dt>What if my leaf isn't found?</dt>
+            <dd>Up to three attempts are included. If your leaf still isn't found, you get the reading price back, or you can choose to try again.</dd>
+          </div>
+          <div>
+            <dt>Do I have to travel to India?</dt>
+            <dd>No. The reading happens online over Zoom, wherever you live.</dd>
+          </div>
+          <div>
+            <dt>How long does the reading take?</dt>
+            <dd>Keep 2 to 4 hours free on the day. First comes the search for your leaf, then the reading itself.</dd>
+          </div>
+          <div>
+            <dt>Can I have it in another language?</dt>
+            <dd>Yes. Besides English, readings are held with a moderator in Spanish, French, Italian, Portuguese, Russian, Polish, Japanese, Chinese and Estonian.</dd>
+          </div>
+          <div>
+            <dt>Do I get a discount?</dt>
+            <dd>Yes. Enter my code TEMPLETOWN at checkout: 20% off if you are Indian, wherever you live, and 10% off for everyone else.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="silk silk-down" aria-hidden="true"></div>
+  <section class="book on-maroon" id="book">
+    <div class="wrap book-grid">
+      <div class="book-text">
+        <h2>Book your reading</h2>
+        <p>When you feel ready, you can book here. You'll go straight to the reading page on mypalmleaf.com, where you see the price and book. Don't forget my code TEMPLETOWN at checkout.</p>
+        <a class="btn" href="https://mypalmleaf.com/prices/find-your-palm-leaf-and-read-the-general-chapter/?mpl=templetown" rel="noopener" data-goatcounter-click="book-bottom" data-goatcounter-title="Book your reading (booking section)">Book your reading</a>
+        <p class="note">Bookings through this page are for people living outside Germany.</p>
+      </div>
+      <div class="ticket">
+        <p class="ticket-label">Your discount code</p>
+        <p>Enter this code at checkout: <strong>20% off</strong> if you are Indian, wherever you live, and <strong>10% off</strong> for everyone else. It also lets mypalmleaf know you came through me.</p>
+        <div class="code-row">
+          <span class="code" id="code">TEMPLETOWN</span>
+          <button class="copy" id="copy" type="button" data-goatcounter-click="copy-code" data-goatcounter-title="Copy code TEMPLETOWN">Copy code</button>
+          <span class="status" id="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="partner">I'm a mypalmleaf partner and earn from readings booked through my link.</p>
+    <p>Temple Town Stories · from Thanjavur, Tamil Nadu</p>
+    <p>This page counts visits and button clicks without cookies.</p>
+  </div>
+</footer>
+
+<a class="btn float-book" id="float-book" href="https://mypalmleaf.com/prices/find-your-palm-leaf-and-read-the-general-chapter/?mpl=templetown" rel="noopener" data-goatcounter-click="book-floating" data-goatcounter-title="Book your reading (floating button)">Book your reading</a>
+
+<script>
+  (function () {
+    var btn = document.getElementById("copy");
+    var code = document.getElementById("code");
+    var status = document.getElementById("status");
+    function selectCode() {
+      var range = document.createRange();
+      range.selectNodeContents(code);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      status.textContent = "Selected. Copy it with your keyboard or long-press.";
+    }
+    btn.addEventListener("click", function () {
+      try {
+        navigator.clipboard.writeText("TEMPLETOWN").then(function () {
+          status.textContent = "Copied";
+        }, selectCode);
+      } catch (e) {
+        selectCode();
+      }
+    });
+  })();
+
+  // Hide the floating button while one of the page's own booking buttons is on screen.
+  (function () {
+    var floatBtn = document.getElementById("float-book");
+    if (!floatBtn || !("IntersectionObserver" in window)) return;
+    var onScreen = new Set();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) onScreen.add(e.target); else onScreen.delete(e.target);
+      });
+      floatBtn.classList.toggle("is-hidden", onScreen.size > 0);
+    });
+    document.querySelectorAll("main .btn").forEach(function (b) { io.observe(b); });
+  })();
+</script>
+
+<!-- Visit counter (GoatCounter): no cookies. The version is pinned and checked by the browser. -->
+<script data-goatcounter="https://templetownstories.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.v5.js"
+        crossorigin="anonymous"
+        integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+</body>
+</html>
